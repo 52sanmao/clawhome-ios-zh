@@ -1,0 +1,28 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -project clawhome.xcodeproj -scheme clawhome
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project clawhome.xcodeproj -scheme clawhome -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          APP_PATH="$(find ~/Library/Developer/Xcode/DerivedData -path '*Release-iphoneos/clawhome.app' | head -n 1)"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry ClawHome-中文版.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClawHome-IPA
+          path: ClawHome-中文版.ipa

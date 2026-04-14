@@ -222,7 +222,7 @@ struct ClawHomeRootView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Scan OpenClaw Gateway")
+                                Text("扫描 OpenClaw 网关")
                                     .font(.headline)
                                     .foregroundStyle(.primary)
                                 Text("扫码添加第一个 Agent")
@@ -266,7 +266,7 @@ struct ClawHomeRootView: View {
     private var recentSessionsSection: some View {
         Section("Recent Active Sessions") {
             if recentSessions.isEmpty {
-                Text("No recent sessions")
+                Text("暂无最近会话")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -284,7 +284,7 @@ struct ClawHomeRootView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
-                                Text(session.title.isEmpty ? "Untitled Session" : session.title)
+                                Text(session.title.isEmpty ? "未命名会话" : session.title)
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
